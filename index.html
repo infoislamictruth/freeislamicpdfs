@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taqwa Flame - Islamic PDF Library</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #ffd700;
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .special-offer {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #000;
+            text-align: center;
+            padding: 12px;
+            font-weight: bold;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            border: 2px solid #ffd700;
+        }
+
+        .header {
+            background: #000;
+            padding: 15px 0;
+            border-bottom: 2px solid #ffd700;
+        }
+
+        .logo-section {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .logo-img {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 10px;
+            background: #333;
+            border: 2px solid #ffd700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .channel-name {
+            font-size: 2.5rem;
+            color: #ffd700;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .tagline {
+            color: #ccc;
+            font-size: 1rem;
+        }
+
+        .search-bar {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px 20px;
+            border: 2px solid #ffd700;
+            border-radius: 25px;
+            background: #111;
+            color: #ffd700;
+            font-size: 16px;
+        }
+
+        .search-input::placeholder {
+            color: #666;
+        }
+
+        .search-input:focus {
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            outline: none;
+        }
+
+        .pdf-section {
+            margin: 30px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #ffd700;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .pdf-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .pdf-card {
+            background: #111;
+            border: 1px solid #ffd700;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .pdf-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+            border-color: #ffed4e;
+        }
+
+        .pdf-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        .pdf-title {
+            color: #ffd700;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .pdf-desc {
+            color: #999;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .download-btn {
+            background: #ffd700;
+            color: #000;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .download-btn:hover {
+            background: #ffed4e;
+            transform: scale(1.05);
+            box-shadow: 0 3px 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .social-section {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px 0;
+            border-top: 1px solid #333;
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            background: #ffd700;
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .social-btn:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .footer {
+            background: #000;
+            padding: 20px 0;
+            text-align: center;
+            border-top: 1px solid #333;
+            margin-top: 40px;
+        }
+
+        .copyright {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .download-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #ffd700;
+            color: #000;
+            padding: 15px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .pdf-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 15px;
+            }
+            
+            .pdf-card {
+                height: 180px;
+                padding: 15px;
+            }
+            
+            .channel-name {
+                font-size: 2rem;
+            }
+            
+            .social-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .social-btn {
+                width: 200px;
+                justify-content: center;
+            }
+            
+            .special-offer {
+                font-size: 1rem;
+                padding: 10px;
+            }
+            
+            .logo-img {
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .pdf-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pdf-card {
+                height: 160px;
+            }
+            
+            .channel-name {
+                font-size: 1.8rem;
+            }
+            
+            .special-offer {
+                font-size: 0.9rem;
+            }
+            
+            .logo-img {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="download-message" id="downloadMessage"></div>
+
+    <div class="container">
+        <div class="special-offer">
+            🎯 FIRST 5,000 FOLLOWERS GET FREE ACCESS - AFTER THAT PAID SERVICE STARTS! 🎯
+        </div>
+
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo-img">
+                    <!-- YAHAN APNA JPG LOGO ADD KAREIN -->
+                    <img src="logo.jpg.jpeg" alt="Taqwa Flame Logo">
+                </div>
+                <h1 class="channel-name">TAQWA FLAME</h1>
+                <p class="tagline">Islamic Personal Growth & Development</p>
+            </div>
+        </header>
+
+        <div class="search-bar">
+            <input type="text" class="search-input" placeholder="🔍 Search PDFs..." id="searchInput">
+        </div>
+
+        <section class="pdf-section">
+            <h2 class="section-title">ISLAMIC PDF LIBRARY</h2>
+            
+            <div class="pdf-grid" id="pdfGrid">
+                <!-- PDF Card 1 - Google Drive Link -->
+                <div class="pdf-card" data-search="How To Quit Porn addiction islamic guide">
+                    <div class="pdf-icon">⚠️</div>
+                    <h3 class="pdf-title">Quit Porn</h3>
+                    <p class="pdf-desc">30 Days Challenge Quit Porn</p>
+                    <a href="https://drive.google.com/uc?export=download&id=1N-B9fQpoDiN8pV5NMCblVmAsIUR0wqfx" class="download-btn">Download</a>
+                </div>
+
+                <!-- PDF Card 2 - Google Drive Link -->
+                <div class="pdf-card" data-search="Halal Earning for Beginners">
+                    <div class="pdf-icon">💲</div>
+                    <h3 class="pdf-title">Earning For Beginners</h3>
+                    <p class="pdf-desc">shoro sy kammai</p>
+                    <a href="https://drive.google.com/uc?export=download&id=1byY95VXy5qbA_6m3VFpZhCNa7ACIB-ZL" class="download-btn">Download</a>
+                </div>
+
+                <!-- PDF Card 3 - Google Drive Link -->
+                <div class="pdf-card" data-search="seerah prophet muhammad life">
+                    <div class="pdf-icon">🌹</div>
+                    <h3 class="pdf-title">Seerah un Nabi</h3>
+                    <p class="pdf-desc">Prophet Muhammad (PBUH) ki life</p>
+                    <a href="https://drive.google.com/uc?export=download&id=YOUR_FILE_ID_HERE" class="download-btn">Download</a>
+                </div>
+
+                <!-- PDF Card 4 - Google Drive Link -->
+                <div class="pdf-card" data-search="islamic history muslim achievements">
+                    <div class="pdf-icon">📜</div>
+                    <h3 class="pdf-title">Islamic History</h3>
+                    <p class="pdf-desc">Muslim history aur achievements</p>
+                    <a href="https://drive.google.com/uc?export=download&id=YOUR_FILE_ID_HERE" class="download-btn">Download</a>
+                </div>
+
+                <!-- PDF Card 5 - Google Drive Link -->
+                <div class="pdf-card" data-search="fiqh islamic law regulations">
+                    <div class="pdf-icon">⚖️</div>
+                    <h3 class="pdf-title">Islamic Fiqh</h3>
+                    <p class="pdf-desc">Islamic laws aur regulations</p>
+                    <a href="https://drive.google.com/uc?export=download&id=YOUR_FILE_ID_HERE" class="download-btn">Download</a>
+                </div>
+
+                <!-- PDF Card 6 - Google Drive Link -->
+                <div class="pdf-card" data-search="sunnah prophet teachings islamic">
+                    <div class="pdf-icon">☪️</div>
+                    <h3 class="pdf-title">Prophet's Sunnah</h3>
+                    <p class="pdf-desc">Rasool Allah ki sunnatein</p>
+                    <a href="https://drive.google.com/uc?export=download&id=YOUR_FILE_ID_HERE" class="download-btn">Download</a>
+                </div>
+
+                <!-- PDF Card 7 - Google Drive Link -->
+                <div class="pdf-card" data-search="islamic stories kids children">
+                    <div class="pdf-icon">👶</div>
+                    <h3 class="pdf-title">Islamic Stories</h3>
+                    <p class="pdf-desc">Bachon ke liye Islamic stories</p>
+                    <a href="https://drive.google.com/uc?export=download&id=YOUR_FILE_ID_HERE" class="download-btn">Download</a>
+                </div>
+
+                <!-- PDF Card 8 - Google Drive Link -->
+                <div class="pdf-card" data-search="ramadan fasting islamic guide">
+                    <div class="pdf-icon">🌙</div>
+                    <h3 class="pdf-title">Ramadan Guide</h3>
+                    <p class="pdf-desc">Ramadan ke fazail aur ahkaam</p>
+                    <a href="https://drive.google.com/uc?export=download&id=YOUR_FILE_ID_HERE" class="download-btn">Download</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="social-section">
+            <h2 class="section-title">FOLLOW OUR JOURNEY</h2>
+            <div class="social-buttons">
+                <a href="https://www.instagram.com/taqwaflame" class="social-btn" target="_blank">
+                    📷 Instagram
+                </a>
+                <a href="https://www.tiktok.com/@taqwaflame" class="social-btn" target="_blank">
+                    🎵 TikTok
+                </a>
+                <a href="https://www.youtube.com/@taqwaflame" class="social-btn" target="_blank">
+                    ▶️ YouTube
+                </a>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p class="copyright">&copy; 2025 Taqwa Flame. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Search Functionality
+        const searchInput = document.getElementById('searchInput');
+        const pdfCards = document.querySelectorAll('.pdf-card');
+
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+            
+            pdfCards.forEach(card => {
+                const searchData = card.getAttribute('data-search').toLowerCase();
+                const title = card.querySelector('.pdf-title').textContent.toLowerCase();
+                const desc = card.querySelector('.pdf-desc').textContent.toLowerCase();
+                
+                if (searchData.includes(searchTerm) || title.includes(searchTerm) || desc.includes(searchTerm)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Download Functionality for Google Drive Links
+        const downloadButtons = document.querySelectorAll('.download-btn');
+        const downloadMessage = document.getElementById('downloadMessage');
+
+        downloadButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const pdfUrl = this.getAttribute('href');
+                const pdfTitle = this.parentElement.querySelector('.pdf-title').textContent;
+                
+                // Show download message
+                downloadMessage.textContent = `Opening "${pdfTitle}"...`;
+                downloadMessage.style.display = 'block';
+                
+                // Open Google Drive link in new tab
+                setTimeout(() => {
+                    window.open(pdfUrl, '_blank');
+                    
+                    downloadMessage.textContent = `"${pdfTitle}" opened successfully!`;
+                    
+                    // Hide message after 3 seconds
+                    setTimeout(() => {
+                        downloadMessage.style.display = 'none';
+                    }, 3000);
+                }, 500);
+            });
+        });
+
+        // Show instruction message on page load
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                downloadMessage.textContent = "📚 Click on any PDF to download!";
+                downloadMessage.style.display = 'block';
+                
+                setTimeout(() => {
+                    downloadMessage.style.display = 'none';
+                }, 5000);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
